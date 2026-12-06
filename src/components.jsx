@@ -224,13 +224,17 @@ export function CategoryBar({ categories, active, onSelect }) {
         style={{ WebkitOverflowScrolling: "touch" }}
       >
         {categories.map((cat) => {
-          const Icon = CATEGORY_ICONS[cat] || Coffee;
-          const isActive = cat === active;
+          // اصلاح این قسمت: تشخیص اینکه cat یک رشته است یا آبجکت
+          const categoryName = typeof cat === 'object' ? cat.name : cat;
+          
+          const Icon = CATEGORY_ICONS[categoryName] || Coffee;
+          const isActive = categoryName === active;
+
           return (
             <button
-              key={cat}
+              key={categoryName}
               data-active={isActive}
-              onClick={() => onSelect(cat)}
+              onClick={() => onSelect(categoryName)}
               className="relative flex flex-col items-center gap-1 px-3 py-2 rounded-xl shrink-0 min-w-[64px] min-h-[56px] focus:outline-none"
               style={{ WebkitTapHighlightColor: "transparent" }}
             >
@@ -252,7 +256,8 @@ export function CategoryBar({ categories, active, onSelect }) {
                     isActive ? "text-[#1a4a6b] font-semibold" : "text-[#8899aa]"
                   }`}
                 >
-                  {cat}
+                  {/* اینجا به جای {cat} از {categoryName} استفاده می‌کنیم */}
+                  {categoryName}
                 </span>
               </span>
             </button>
@@ -262,6 +267,7 @@ export function CategoryBar({ categories, active, onSelect }) {
     </div>
   );
 }
+
 
 export function MenuCard({ item, index }) {
   const imagePath = item.image ? process.env.PUBLIC_URL + item.image : null;
@@ -296,7 +302,6 @@ export function MenuCard({ item, index }) {
             />
           ) : null}
           
-          {/* Fallback box if image is missing or errors out */}
           <div
             className="absolute inset-0 items-center justify-center"
             style={{ 
